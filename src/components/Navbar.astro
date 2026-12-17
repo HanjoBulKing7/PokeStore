@@ -1,0 +1,17 @@
+---
+import AuthMenu from "./AuthMenu";
+import { UserRound } from '@lucide/astro'
+---
+<header class="hidden w-screen md:flex flex-row items-center h-20 border-b border-line">
+
+  <nav class=" flex flex-row gap-9">
+    <a href="/catalogo">Catálogo</a>
+    <a href="/novedades">Novedades</a>
+    <a href="/contacto">Contacto</a>
+  </nav>
+
+  <div class="flex items-center gap-5">
+    <AuthMenu client:load />
+    <a ><UserRound /></a>
+  </div>
+</header>
