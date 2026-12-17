@@ -1,8 +1,11 @@
 import React from 'react'
+import { LuUser } from "react-icons/lu"; 
 
 function AuthMenu() {
   return (
-    <div>AuthMenu</div>
+    <div>
+      <LuUser />
+    </div>
   )
 }
 

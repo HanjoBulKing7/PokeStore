@@ -1,8 +1,11 @@
 import React from 'react'
+import { FaShoppingCart } from "react-icons/fa";
 
 function CartButton() {
   return (
-    <div>CartButton</div>
+    <div>
+      <FaShoppingCart />
+    </div>
   )
 }
 
