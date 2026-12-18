@@ -1,0 +1,36 @@
+---
+// src/components/Hero.astro
+import { HandHeart, Layers, Smile } from "@lucide/astro";
+---
+
+<section
+  class="flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20 w-full px-6 py-12 md:px-20 md:py-20" >
+  <div class="flex flex-col items-center gap-8 md:gap-10 md:max-w-md">
+    <h1
+      class="text-center text-3xl md:text-5xl font-semibold uppercase tracking-[0.2em]"
+    >
+      Lo mejor de
+      <span class="block text-green-700">TCG</span>
+    </h1>
+
+    <div class="flex flex-row gap-8 md:gap-16 mb-5">
+      <HandHeart class="size-10 md:size-16 transition-transform hover:scale-150 " stroke-width={1.5} aria-hidden="true" />
+      <Layers class="size-10 md:size-16 transition-transform hover:scale-150" stroke-width={1.5} aria-hidden="true" />
+      <Smile class="size-10 md:size-16 transition-transform hover:scale-150" stroke-width={1.5} aria-hidden="true" />
+    </div>
+
+    <p class="max-w-xs text-center md:text-left text-md font-semibold leading-relaxed">
+      Cartas 
+      <span class="text-sky-600 "> seleccionadas</span> y 
+      <span class="text-green-500"> verificadas</span> una por una,
+      con protección hasta tus manos
+    </p>
+  </div>
+
+  <!-- HIGHLIGHT -->
+  <div
+    class="grid place-items-center w-full max-w-[220px] md:max-w-xs aspect-[5/7] border border-neutral-500 bg-neutral-900 text-xs text-neutral-300"
+  >
+    Carta destacada
+  </div>
+</section>
