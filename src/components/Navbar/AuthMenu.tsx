@@ -4,7 +4,7 @@ import { LuUser } from "react-icons/lu";
 function AuthMenu() {
   return (
     <div>
-      <LuUser />
+      <LuUser size={35} />
     </div>
   )
 }

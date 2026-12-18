@@ -3,22 +3,24 @@
 import AuthMenu from "./AuthMenu.tsx";
 import CartButton from "./CartButton.tsx";
 
-const links = [
+type Opc = { href: string, label: string };
+
+const links:Opc[] = [
   { href: "/catalogo", label: "Catálogo" },
   { href: "/novedades", label: "Novedades" },
   { href: "/contacto", label: "Contacto" },
 ];
 ---
 
-<!-- DESKTOP (md en adelante) -->
-<header class="hidden md:flex items-center justify-between w-full h-20 px-8 lg:px-16 bg-ink border-b border-line">
+<!-- DESKTOP -->
+<header class="hidden md:flex items-center justify-between w-full h-20 px-8 lg:px-16 bg-ink border-b border-line text-black">
   <a href="/" class="font-bold tracking-[0.3em]">
     POKE<span class="text-gold">STORE</span>
   </a>
 
   <nav class="flex gap-9 text-xs uppercase tracking-[0.18em]">
     {links.map((l) => (
-      <a href={l.href} class="hover:text-gold transition-colors">{l.label}</a>
+      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg">{l.label}</a>
     ))}
   </nav>
 
@@ -28,8 +30,8 @@ const links = [
   </div>
 </header>
 
-<!-- MOBILE (menos de md) -->
-<header class="md:hidden w-full bg-ink border-b border-line">
+<!-- MOBILE -->
+<header class="md:hidden w-full bg-ink border-b border-line text-black">
   <div class="flex items-center justify-between h-16 px-3">
     <button
       id="menu-toggle"
@@ -47,7 +49,7 @@ const links = [
       POKE<span class="text-gold">STORE</span>
     </a>
 
-    <div class="flex items-center">
+    <div class="flex items-center gap-4">
       <AuthMenu client:load />
       <CartButton client:load />
     </div>
@@ -55,7 +57,9 @@ const links = [
 
   <nav
     id="mobile-menu"
-    class="hidden flex flex-col gap-6 px-5 py-6 border-t border-line text-sm uppercase tracking-[0.18em]"
+    class="bg-amber-200/35 hidden flex flex-col gap-6 px-5 py-6 border-t border-line  uppercase tracking-wider
+    font-black text-sm items-center
+    "
   >
     {links.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
@@ -65,8 +69,9 @@ const links = [
   const btn = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");
 
+  ///Add the listener for clicks 
   btn?.addEventListener("click", () => {
     const isHidden = menu?.classList.toggle("hidden");
-    btn.setAttribute("aria-expanded", String(!isHidden));
+    btn.setAttribute("aria-expanded", String(!isHidden));//Aria hidden for if not showing
   });
 </script>

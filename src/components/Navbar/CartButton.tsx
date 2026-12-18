@@ -4,7 +4,7 @@ import { FaShoppingCart } from "react-icons/fa";
 function CartButton() {
   return (
     <div>
-      <FaShoppingCart />
+      <FaShoppingCart size={35}/>
     </div>
   )
 }
