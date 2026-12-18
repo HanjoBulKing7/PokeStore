@@ -1,0 +1,77 @@
+---
+// src/components/Navbar.astro
+import AuthMenu from "./AuthMenu.tsx";
+import CartButton from "./CartButton.tsx";
+
+type Opc = { href: string, label: string };
+
+const links:Opc[] = [
+  { href: "/catalogo", label: "Catálogo" },
+  { href: "/novedades", label: "Novedades" },
+  { href: "/contacto", label: "Contacto" },
+];
+---
+
+<!-- DESKTOP -->
+<header class="hidden md:flex items-center justify-between w-full h-20 px-8 lg:px-16 bg-ink border-b border-line text-black">
+  <a href="/" class="font-bold tracking-[0.3em]">
+    POKE<span class="text-gold">STORE</span>
+  </a>
+
+  <nav class="flex gap-9 text-xs uppercase tracking-[0.18em]">
+    {links.map((l) => (
+      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg">{l.label}</a>
+    ))}
+  </nav>
+
+  <div class="flex items-center gap-5">
+    <AuthMenu client:load />
+    <CartButton client:load />
+  </div>
+</header>
+
+<!-- MOBILE -->
+<header class="md:hidden w-full bg-ink border-b border-line text-black">
+  <div class="flex items-center justify-between h-16 px-3">
+    <button
+      id="menu-toggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="grid size-11 place-items-center"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <a href="/" class="font-bold text-sm tracking-[0.25em]">
+      POKE<span class="text-gold">STORE</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <AuthMenu client:load />
+      <CartButton client:load />
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="bg-amber-200/35 hidden flex flex-col gap-6 px-5 py-6 border-t border-line  uppercase tracking-wider
+    font-black text-sm items-center
+    "
+  >
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  ///Add the listener for clicks 
+  btn?.addEventListener("click", () => {
+    const isHidden = menu?.classList.toggle("hidden");
+    btn.setAttribute("aria-expanded", String(!isHidden));//Aria hidden for if not showing
+  });
+</script>
