@@ -1,5 +1,6 @@
 ---
 // src/components/Navbar.astro
+import { Search } from "@lucide/astro";
 import AuthMenu from "./AuthMenu.tsx";
 import CartButton from "./CartButton.tsx";
 
@@ -10,6 +11,13 @@ const links:Opc[] = [
   { href: "/novedades", label: "Novedades" },
   { href: "/contacto", label: "Contacto" },
 ];
+
+const { pathname } = Astro.url;
+
+const isActive = (href: string) =>
+  pathname === href || pathname.startsWith(href + "/");
+
+const elementStyle: String = "";
 ---
 
 <!-- DESKTOP -->
@@ -21,9 +29,22 @@ const links:Opc[] = [
 
   <nav class="flex gap-9 text-xs uppercase tracking-[0.18em]">
     {links.map((l) => (
-      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg">{l.label}</a>
+      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg hover:scale-130 transition-transform ">{l.label}</a>
     ))}
   </nav>
+
+  <form action="/catalogo" method="get" role="search" class="relative">
+    <input
+      type="search"
+      name="q"
+      placeholder="Buscar cartas..."
+      aria-label="Buscar cartas"
+      class="h-15 w-150 rounded-full border border-black bg-transparent px-4 pr-10 text-sm"
+    />
+    <button type="submit" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2">
+      <Search class="size-4" />
+    </button>
+  </form>
 
   <div class="flex items-center gap-5">
     <AuthMenu client:load />
@@ -60,7 +81,7 @@ const links:Opc[] = [
 
   <nav
     id="mobile-menu"
-    class="bg-amber-200/35 hidden flex flex-col gap-6 px-5 py-6 border-t border-line  uppercase tracking-wider
+    class=" bg-amber-200/35 hidden flex flex-col gap-6 px-5 py-6  uppercase tracking-wider mt-2
     font-black text-sm items-center
     "
   >
