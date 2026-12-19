@@ -1,9 +1,51 @@
 ---
 import HomeLayout from "../layouts/HomeLayout.astro";
+import SocialLink from "../components/contact/SocialLink.astro";
 
+const socials = [
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/TUNUMERO",
+    image: "/socialmedia/whatsapp.webp",
+    side: "left",
+    delay: 0,
+    desktop: "md:left-[18%] md:top-0",
+  },
+  {
+    name: "Facebook",
+    href: "https://facebook.com/TU_PAGINA",
+    image: "/socialmedia/facebook.webp",
+    side: "right",
+    delay: 150,
+    desktop: "md:left-[33%] md:top-[42%]",
+  },
+  {
+    name: "TikTok",
+    href: "https://tiktok.com/@TU_USUARIO",
+    image: "/socialmedia/tiktok.webp",
+    side: "left",
+    delay: 300,
+    desktop: "md:left-[60%] md:top-0",
+  },
+  {
+    name: "Instagram",
+    href: "https://instagram.com/TU_USUARIO",
+    image: "/socialmedia/instagram.webp",
+    side: "right",
+    delay: 450,
+    desktop: "md:left-[79%] md:top-[42%]",
+  },
+] as const;
 ---
-<HomeLayout title="Contacto" >
-  <main>
-    
+
+<HomeLayout title="Contacto | Jungle Cards">
+  <main class="overflow-x-clip px-6 py-10 md:px-20 md:py-16">
+    <h1 class="mb-10 text-center text-2xl font-light uppercase tracking-[0.2em] md:mb-16 md:text-6xl">
+      Medios de contacto
+    </h1>
+
+    <ul class="flex flex-col gap-6 md:relative md:mx-auto md:block md:h-[26rem] md:max-w-5xl">
+      {socials.map((s) => <SocialLink {...s} />)}
+    </ul>
   </main>
 </HomeLayout>
