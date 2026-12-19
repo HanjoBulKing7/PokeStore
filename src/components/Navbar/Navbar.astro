@@ -36,10 +36,10 @@ const elementStyle: String = "";
   <form action="/catalogo" method="get" role="search" class="relative">
     <input
       type="search"
-      name="q"
+      name="searchbar"
       placeholder="Buscar cartas..."
       aria-label="Buscar cartas"
-      class="h-15 w-150 rounded-full border border-black bg-transparent px-4 pr-10 text-sm"
+      class="h-15 w-150 rounded-full border-2 border-black bg-[#F0C387] px-4 pr-10 text-md font-bold"
     />
     <button type="submit" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2">
       <Search class="size-4" />
@@ -69,9 +69,18 @@ const elementStyle: String = "";
       </svg>
     </button>
 
-    <a href="/" class="font-bold text-sm tracking-[0.25em]">
-      <img src="/public/brand/MainLogo.webp" alt="Logotipo-Principal" class="w-20 h-15" >
-    </a>
+    <form action="/catalogo" method="get" role="search" class="relative">
+      <input
+        type="search"
+        name="searchbar"
+        placeholder="Buscar cartas..."
+        aria-label="Buscar cartas"
+        class="h-15 w-50 rounded-full border-2 border-black bg-[#F0C387] px-4 pr-10 text-sm text-md font-bold"
+      />
+      <button type="submit" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2">
+        <Search class="size-4" />
+      </button>
+    </form>
 
     <div class="flex items-center gap-4">
       <AuthMenu client:load />
