@@ -3,6 +3,7 @@
 import { Search } from "@lucide/astro";
 import AuthMenu from "./AuthMenu.tsx";
 import CartButton from "./CartButton.tsx";
+import { lazy } from "astro:schema";
 
 type Opc = { href: string, label: string };
 
@@ -14,10 +15,7 @@ const links:Opc[] = [
 
 const { pathname } = Astro.url;
 
-const isActive = (href: string) =>
-  pathname === href || pathname.startsWith(href + "/");
-
-const elementStyle: String = "";
+const active: string = pathname;
 ---
 
 <!-- DESKTOP -->
@@ -29,7 +27,8 @@ const elementStyle: String = "";
 
   <nav class="flex gap-9 text-xs uppercase tracking-[0.18em]">
     {links.map((l) => (
-      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg hover:scale-130 transition-transform ">{l.label}</a>
+      <a href={l.href} class={`hover:text-gold  text-lg hover:scale-130 transition-transform  
+      ${active === l.href ? "underline text-green-700 font-bold" : "font-semibold text-black"}`} >{l.label}</a>
     ))}
   </nav>
 
