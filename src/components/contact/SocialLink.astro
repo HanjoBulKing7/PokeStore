@@ -1,0 +1,36 @@
+---
+interface Props {
+  name: string;
+  href: string;
+  image: string;
+  side: "left" | "right"; // de qué lado entra en móvil
+  delay?: number;         // ms de retraso
+  desktop: string;        // posición en desktop
+}
+
+const { name, href, image, side, delay = 0, desktop } = Astro.props;
+
+const mobile = {
+  left:  { pos: "self-start ml-4", anim: "animate-slide-from-left" },
+  right: { pos: "self-end mr-4",   anim: "animate-slide-from-right" },
+}[side];
+---
+
+<li class={`${mobile.pos} md:absolute md:m-0 md:self-auto md:-translate-x-1/2 ${desktop}`}>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${name} (se abre en una pestaña nueva)`}
+    class={`social-anim block ${mobile.anim} md:animate-sway-in`}
+    style={`animation-delay: ${delay}ms`}
+  >
+    <img
+      src={image}
+      alt=""
+      width="512"
+      height="512"
+      class="size-40 object-contain md:size-48"
+    />
+  </a>
+</li>
