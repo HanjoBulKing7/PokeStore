@@ -1,5 +1,6 @@
 ---
 // src/components/Navbar.astro
+import { Search } from "@lucide/astro";
 import AuthMenu from "./AuthMenu.tsx";
 import CartButton from "./CartButton.tsx";
 
@@ -10,19 +11,40 @@ const links:Opc[] = [
   { href: "/novedades", label: "Novedades" },
   { href: "/contacto", label: "Contacto" },
 ];
+
+const { pathname } = Astro.url;
+
+const isActive = (href: string) =>
+  pathname === href || pathname.startsWith(href + "/");
+
+const elementStyle: String = "";
 ---
 
 <!-- DESKTOP -->
-<header class="hidden md:flex items-center justify-between w-full h-20 px-8 lg:px-16 bg-ink border-b border-line text-black">
-  <a href="/" class="font-bold tracking-[0.3em]">
-    POKE<span class="text-gold">STORE</span>
+<header class="relative hidden md:flex items-center justify-between w-full h-20 px-8 lg:px-16 bg-ink 
+  after:content-[''] after:absolute after:top-23 after:left-1/2 after:-translate-x-1/2 after:w-[94%] after:h-0.5 after:bg-black">
+  <a href="/">
+    <img src="/brand/MainLogo.webp" alt="Logotipo-Principal" class="w-40 h-20">
   </a>
 
   <nav class="flex gap-9 text-xs uppercase tracking-[0.18em]">
     {links.map((l) => (
-      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg">{l.label}</a>
+      <a href={l.href} class="hover:text-gold transition-colors font-semibold text-lg hover:scale-130 transition-transform ">{l.label}</a>
     ))}
   </nav>
+
+  <form action="/catalogo" method="get" role="search" class="relative">
+    <input
+      type="search"
+      name="searchbar"
+      placeholder="Buscar cartas..."
+      aria-label="Buscar cartas"
+      class="h-15 w-150 rounded-full border-2 border-black bg-[#F0C387] px-4 pr-10 text-md font-bold"
+    />
+    <button type="submit" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2">
+      <Search class="size-4" />
+    </button>
+  </form>
 
   <div class="flex items-center gap-5">
     <AuthMenu client:load />
@@ -30,8 +52,10 @@ const links:Opc[] = [
   </div>
 </header>
 
+
 <!-- MOBILE -->
-<header class="md:hidden w-full bg-ink border-b border-line text-black">
+<header class="relative md:hidden w-full bg-ink text-black
+  after:content-[''] after:absolute after:top-18 after:left-1/2 after:-translate-x-1/2 after:w-[94%] after:h-0.5 after:bg-black">
   <div class="flex items-center justify-between h-16 px-3">
     <button
       id="menu-toggle"
@@ -45,9 +69,18 @@ const links:Opc[] = [
       </svg>
     </button>
 
-    <a href="/" class="font-bold text-sm tracking-[0.25em]">
-      POKE<span class="text-gold">STORE</span>
-    </a>
+    <form action="/catalogo" method="get" role="search" class="relative">
+      <input
+        type="search"
+        name="searchbar"
+        placeholder="Buscar cartas..."
+        aria-label="Buscar cartas"
+        class="h-15 w-50 rounded-full border-2 border-black bg-[#F0C387] px-4 pr-10 text-sm text-md font-bold"
+      />
+      <button type="submit" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2">
+        <Search class="size-4" />
+      </button>
+    </form>
 
     <div class="flex items-center gap-4">
       <AuthMenu client:load />
@@ -57,7 +90,7 @@ const links:Opc[] = [
 
   <nav
     id="mobile-menu"
-    class="bg-amber-200/35 hidden flex flex-col gap-6 px-5 py-6 border-t border-line  uppercase tracking-wider
+    class=" bg-amber-200/35 hidden flex flex-col gap-6 px-5 py-6  uppercase tracking-wider mt-2
     font-black text-sm items-center
     "
   >
