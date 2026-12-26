@@ -3,9 +3,9 @@ interface Props {
   name: string;
   href: string;
   image: string;
-  side: "left" | "right"; // de qué lado entra en móvil
-  delay?: number;         // ms de retraso
-  desktop: string;        // posición en desktop
+  side: "left" | "right";
+  delay?: number;         
+  desktop: string;       
 }
 
 const { name, href, image, side, delay = 0, desktop } = Astro.props;
@@ -28,9 +28,9 @@ const mobile = {
     <img
       src={image}
       alt=""
-      width="512"
-      height="512"
-      class="size-40 object-contain md:size-48"
+      width="700"
+      height="550"
+      class="size-40 object-contain md:size-48 transition-transform hover:scale-150"
     />
   </a>
 </li>
