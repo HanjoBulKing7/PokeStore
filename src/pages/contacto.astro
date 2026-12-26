@@ -5,7 +5,7 @@ import SocialLink from "../components/contact/SocialLink.astro";
 const socials = [
   {
     name: "WhatsApp",
-    href: "https://wa.me/TUNUMERO",
+    href: `https://wa.me/${import.meta.env.PHONE_NUMBER}?text=Hola buenas tardes busco una carta...`,
     image: "/socialmedia/whatsapp.webp",
     side: "left",
     delay: 0,
@@ -21,7 +21,7 @@ const socials = [
   },
   {
     name: "TikTok",
-    href: "https://tiktok.com/@TU_USUARIO",
+    href: "https://tiktok.com/@jungleofcards",
     image: "/socialmedia/tiktok.webp",
     side: "left",
     delay: 300,
@@ -44,7 +44,7 @@ const socials = [
       Medios de contacto
     </h1>
 
-    <ul class="flex flex-col gap-6 md:relative md:mx-auto md:block md:h-[26rem] md:max-w-5xl">
+    <ul class="flex flex-col gap-4 md:relative md:mx-auto md:block md:h-208 md:max-w-5xl ">
       {socials.map((s) => <SocialLink {...s} />)}
     </ul>
   </main>
