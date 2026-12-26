@@ -2,10 +2,12 @@
 import HomeLayout from "../layouts/HomeLayout.astro";
 import SocialLink from "../components/contact/SocialLink.astro";
 
+const publicPhoneNumber:String = import.meta.env.PUBLIC_PHONE_NUMBER;
+
 const socials = [
   {
     name: "WhatsApp",
-    href: `https://wa.me/${import.meta.env.PHONE_NUMBER}?text=Hola buenas tardes busco una carta...`,
+    href: `https://wa.me/${publicPhoneNumber}?text=Hola buen día, busco una carta...`,
     image: "/socialmedia/whatsapp.webp",
     side: "left",
     delay: 0,
