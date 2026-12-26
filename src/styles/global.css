@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+:root {
+  --frame-x: clamp(24px, 5vw, 110px);
+  --frame-top: clamp(40px, 5vw, 90px);
+}
